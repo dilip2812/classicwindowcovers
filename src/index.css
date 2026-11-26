@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: monospace;
+  
+  /* Architectural Luxury Navy Palette */
+  --color-navy-950: #0B1D33;
+  --color-navy-900: #102A4C;
+  --color-navy-800: #1B365D;
+  --color-navy-700: #234674;
+  --color-navy-600: #2F598F;
+  --color-navy-50: #F0F4F9;
+
+  /* Crisp Light Surfaces */
+  --color-surface-bg: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
+  --color-surface-card: #FFFFFF;
+  --color-surface-border: #E2E8F0;
+
+  /* Subtle Warm Brass/Gold Accent */
+  --color-gold-600: #A88235;
+  --color-gold-500: #C49E55;
+  --color-gold-400: #D8B572;
+  --color-gold-100: #F7F1E4;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #0B1D33;
+  color-scheme: light;
+}
+
+.dark {
+  --background: #070F1A;
+  --foreground: #F1F5F9;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: #070F1A;
+  color: #F1F5F9;
+}
+
+/* Subtle Architectural Grid Pattern */
+.bg-grid-subtle {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(27, 54, 93, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 54, 93, 0.04) 1px, transparent 1px);
+}
+
+.dark .bg-grid-subtle {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Clean Luxury Glass Effect */
+.glass-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .glass-header {
+  background: rgba(11, 29, 51, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(255, 255, 255, 0.08);
+}
